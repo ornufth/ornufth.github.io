@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesla Innlogging — Eagle Home</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 560px; margin: 48px auto; padding: 0 20px; line-height: 1.5; color: #111; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 24px; background: #fafafa; }
+    button, a.btn { display: inline-block; margin-top: 12px; margin-right: 8px; padding: 10px 16px; border-radius: 8px; border: none; background: #111; color: #fff; text-decoration: none; font-size: 15px; cursor: pointer; }
+    button.secondary { background: #555; }
+    code { display: block; margin-top: 12px; padding: 10px; background: #eee; border-radius: 6px; word-break: break-all; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Tesla-innlogging mottatt</h2>
+    <p id="msg">Sender koden videre til lokalt oppsett på maskinen din...</p>
+    <div id="actions" style="display:none;">
+      <a id="localLink" class="btn" href="#">Fullfør på denne Mac-en (localhost)</a>
+      <button class="secondary" id="copyBtn" type="button">Kopier nettadresse (for terminal / eagle-pi)</button>
+      <code id="urlBox"></code>
+    </div>
+  </div>
+  <script>
+    const qs = window.location.search;
+    const localUrl = "http://127.0.0.1:8085/callback" + qs;
+    document.getElementById("localLink").href = localUrl;
+    document.getElementById("urlBox").textContent = window.location.href;
+    document.getElementById("actions").style.display = "block";
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(window.location.href);
+      document.getElementById("copyBtn").textContent = "Kopiert!";
+    });
+    if (qs.includes("code=")) {
+      window.location.replace(localUrl);
+    } else {
+      document.getElementById("msg").textContent = "Ingen autorisasjonskode funnet i nettadressen.";
+    }
+  </script>
+</body>
+</html>
